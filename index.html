@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIMA GPS - Soluciones de Rastreo Satelital</title>
+    
+    <!-- Importación de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Importación de Google Font "Inter" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // Colores personalizados basados en tu logo
+                        'cima-blue': {
+                            '600': '#005f9e', // Azul oscuro del logo
+                            '800': '#003e69'
+                        },
+                        'cima-teal': {
+                            '500': '#00a9b7', // Verde azulado del logo
+                            '600': '#008b97'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilo para aplicar la fuente Inter al cuerpo -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- ========== Encabezado y Navegación ========== -->
+    <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo (Texto Estilizado Garantizado) -->
+            <div>
+                <a href="#inicio" class="text-2xl font-extrabold flex items-center">
+                    <span class="text-cima-blue-800">CIMA</span>
+                    <span class="text-cima-teal-500 ml-1">GPS</span>
+                </a>
+            </div>
+            
+            <!-- Links de Navegación (Desktop) -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#inicio" class="text-gray-600 hover:text-cima-blue-600 transition duration-300 font-medium">Inicio</a>
+                <a href="#servicios" class="text-gray-600 hover:text-cima-blue-600 transition duration-300 font-medium">Servicios</a>
+                <a href="#beneficios" class="text-gray-600 hover:text-cima-blue-600 transition duration-300 font-medium">Beneficios</a>
+                <a href="#nosotros" class="text-gray-600 hover:text-cima-blue-600 transition duration-300 font-medium">Nosotros</a>
+                <a href="#contacto" class="bg-cima-blue-600 text-white px-5 py-2 rounded-full hover:bg-cima-blue-800 transition duration-300 shadow-lg">
+                    Contacto
+                </a>
+            </div>
+            
+            <!-- Botón de Menú (Móvil) -->
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Menú Desplegable (Móvil) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg border-t">
+            <a href="#inicio" class="block px-6 py-3 text-gray-700 hover:bg-gray-100 font-medium">Inicio</a>
+            <a href="#servicios" class="block px-6 py-3 text-gray-700 hover:bg-gray-100 font-medium">Servicios</a>
+            <a href="#beneficios" class="block px-6 py-3 text-gray-700 hover:bg-gray-100 font-medium">Beneficios</a>
+            <a href="#nosotros" class="block px-6 py-3 text-gray-700 hover:bg-gray-100 font-medium">Nosotros</a>
+            <a href="#contacto" class="block px-6 py-3 text-gray-700 hover:bg-gray-100 font-medium">Contacto</a>
+        </div>
+    </header>
+
+    <!-- ========== Sección Héroe (Inicio) ========== -->
+    <section id="inicio" class="pt-32 pb-24 bg-gradient-to-r from-cima-blue-800 to-cima-blue-600 text-white text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+                Rastreo Satelital 24/7 y Control Total
+            </h1>
+            <!-- Precio Destacado de las imágenes -->
+            <div class="inline-block bg-cima-teal-500 rounded-full px-6 py-2 mb-4 shadow-2xl transform scale-105">
+                <p class="text-2xl font-bold text-white">
+                    ¡Adquiéralo por solo $340.000!
+                </p>
+                <p class="text-sm font-medium">
+                    Sin Mensualidades - Plataforma 24/7
+                </p>
+            </div>
+            
+            <!-- Usamos el eslogan de tu logo -->
+            <p class="text-xl md:text-2xl font-light text-white mb-8 max-w-3xl mx-auto">
+                "Te acompañamos en el camino" - Seguridad, Calidad y Compromiso.
+            </p>
+            <a href="#contacto" class="bg-cima-teal-500 text-white px-8 py-3 rounded-full hover:bg-cima-teal-600 transition duration-300 font-bold text-lg shadow-xl">
+                Solicita tu Cotización Ya
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== Sección de Beneficios Clave ========== -->
+    <section id="beneficios" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-cima-blue-800 mb-10">
+                Características de Nuestra Plataforma
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                
+                <!-- Beneficio 1: Apagado Remoto -->
+                <div class="p-4 rounded-lg shadow-md border border-gray-100">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-cima-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5a2 2 0 012-2v2h2a2 2 0 012 2v2h2a2 2 0 012 2v1l-3 1.5M11 5a2 2 0 012-2v2h2a2 2 0 012 2v2h2a2 2 0 012 2v1l-3 1.5"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22v-6m-4 0h8M6 10h12a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4a2 2 0 012-2z"></path></svg>
+                    <p class="font-semibold text-gray-800">Apagado Remoto</p>
+                    <span class="text-sm text-gray-500">Control total desde App/Web.</span>
+                </div>
+                
+                <!-- Beneficio 2: Geocercas -->
+                <div class="p-4 rounded-lg shadow-md border border-gray-100">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-cima-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13a3 3 0 100-6 3 3 0 000 6z"></path></svg>
+                    <p class="font-semibold text-gray-800">Geocercas</p>
+                    <span class="text-sm text-gray-500">Alertas de entrada y salida de zonas.</span>
+                </div>
+                
+                <!-- Beneficio 3: Informes del Vehículo -->
+                <div class="p-4 rounded-lg shadow-md border border-gray-100">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-cima-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-5h6v5m-6 0h6m-6 0l-3 3m9-3l3 3m-3-3v-5m0 5h6v5m-6 0h6l3 3M4 12V6a2 2 0 012-2h4l2 2h4a2 2 0 012 2v5"></path></svg>
+                    <p class="font-semibold text-gray-800">Informes</p>
+                    <span class="text-sm text-gray-500">Reportes de recorrido en tiempo real.</span>
+                </div>
+                
+                <!-- Beneficio 4: Alertas de Emergencia -->
+                <div class="p-4 rounded-lg shadow-md border border-gray-100">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-cima-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    <p class="font-semibold text-gray-800">Alertas</p>
+                    <span class="text-sm text-gray-500">Notificaciones de emergencia y prioridad.</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Sección de Servicios (Tipos de Vehículos) ========== -->
+    <section id="servicios" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-cima-blue-800 mb-12">
+                Monitoreo para Todo Tipo de Activo
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- Tarjeta de Servicio 1: Autos/Vehículos Particulares -->
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                    <div class="bg-cima-teal-500 text-white rounded-full w-16 h-16 flex items-center justify-center mb-6 shadow-md">
+                        <!-- Icono de Carro -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Seguridad Familiar</h3>
+                    <p class="text-gray-600">
+                        Localice su auto en tiempo real. <strong>Unidad Señuelo</strong> para proteger su inversión. Cuidar de su familia es lo importante.
+                    </p>
+                </div>
+                
+                <!-- Tarjeta de Servicio 2: Flotillas y Taxis -->
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                    <div class="bg-cima-teal-500 text-white rounded-full w-16 h-16 flex items-center justify-center mb-6 shadow-md">
+                        <!-- Icono de Flotilla (Camión) -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v4m8-4v4m0 0l-1.429 2.143C13.25 14.857 12.062 16 10.75 16H3.5a2.5 2.5 0 01-2.5-2.5v-7A2.5 2.5 0 013.5 4h10.5a2.5 2.5 0 012.5 2.5v7z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Gestión de Flotillas y Taxis</h3>
+                    <p class="text-gray-600">
+                        Monitoreo satelital para taxis y vehículos de trabajo. Optimice rutas y tenga <strong>soporte personalizado</strong>.
+                    </p>
+                </div>
+                
+                <!-- Tarjeta de Servicio 3: Maquinaria Amarilla -->
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                    <div class="bg-cima-teal-500 text-white rounded-full w-16 h-16 flex items-center justify-center mb-6 shadow-md">
+                        <!-- Icono de Construcción/Excavadora -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Maquinaria Amarilla</h3>
+                    <p class="text-gray-600">
+                        Servicio certificado y unidades <strong>4G</strong>. Autorizados por telemática. Se <strong>homologa</strong> su unidad para cumplir la normativa.
+                    </p>
+                </div>
+
+                <!-- Tarjeta de Servicio 4: Motos -->
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:scale-105 transition duration-300">
+                    <div class="bg-cima-teal-500 text-white rounded-full w-16 h-16 flex items-center justify-center mb-6 shadow-md">
+                        <!-- Icono de Motocicleta -->
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V7l-5.4 7.2A3 3 0 003 16a3 3 0 003 3h3zm6 0v-7.2l5.4-7.2A3 3 0 0021 8a3 3 0 00-3-3h-3z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Protege tus Sueños (Motos)</h3>
+                    <p class="text-gray-600">
+                        Ideal para motocicletas. Monitoreo satelital con <strong>soporte personalizado</strong>. Protege tu sueño de ser motero.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Sección "Sobre Nosotros" ========== -->
+    <section id="nosotros" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-cima-blue-800 mb-6">
+                        Nuestra Trayectoria y Compromiso
+                    </h2>
+                    <p class="text-gray-700 text-lg mb-4">
+                        En <span class="font-bold text-cima-blue-600">CIMA GPS</span>, entendemos que la seguridad de tus activos y seres queridos es tu prioridad. Somos una empresa dedicada a proveer tecnología de rastreo satelital de vanguardia, fácil de usar y accesible.
+                    </p>
+                    <p class="text-gray-700 text-lg mb-6">
+                        Estamos ubicados en <strong class="text-gray-900">Soacha, Cundinamarca</strong> y nos destacamos por ofrecer la mejor calidad en <strong>unidades 4G</strong>. Nuestra misión es brindarte la confianza y el control que necesitas, respaldados por una plataforma robusta y un equipo de soporte comprometido.
+                    </p>
+                    <!-- Bloque RISTRA y Policía Nacional (Mantenido según tus gráficos) -->
+                    <div class="flex items-center space-x-4 mb-6">
+                        <svg class="w-6 h-6 text-cima-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        <p class="font-medium text-gray-700">Trabajamos de la mano de <strong class="text-gray-900">RISTRA</strong> (Red Integrada de Seguridad y Telemática) y la Policía Nacional.</p>
+                    </div>
+                    <a href="#contacto" class="bg-cima-blue-600 text-white px-6 py-3 rounded-full hover:bg-cima-blue-800 transition duration-300 font-bold shadow-lg">
+                        Solicitar una Demo
+                    </a>
+                </div>
+                <div class="md:w-1/2">
+                    <!-- 
+                        ATENCIÓN: La imagen a continuación usa un ID de archivo temporal 
+                        ("uploaded:gps8.jpg-5c695b7a-5509-4318-a44b-6204b1a1f2b2"). 
+                        Para que funcione en tu hosting, DEBES reemplazar la URL (src) 
+                        por la ruta de archivo real (ej: 'assets/gps8.jpg') después de subirla.
+                    -->
+                    <img src="uploaded:gps8.jpg-5c695b7a-5509-4318-a44b-6204b1a1f2b2" 
+                         alt="Captura de pantalla de la plataforma de rastreo CIMA GPS en una tablet" 
+                         class="rounded-lg shadow-2xl w-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/005f9e/ffffff?text=Plataforma+CIMA+GPS'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== Sección de Contacto ========== -->
+    <section id="contacto" class="py-20 bg-gray-800 text-gray-200">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-white mb-4">
+                Contáctanos y Cotiza Hoy
+            </h2>
+            <p class="text-center text-lg text-gray-400 mb-12 max-w-2xl mx-auto">
+                ¿Listo para tomar el control? Llene el formulario y uno de nuestros asesores se comunicará con usted a la brevedad.
+            </p>
+            
+            <form id="contact-form" class="max-w-xl mx-auto bg-gray-900 p-8 rounded-lg shadow-xl">
+                <div class="mb-6">
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nombre Completo</label>
+                    <input type="text" id="name" name="name" required
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-cima-teal-500 focus:ring-1 focus:ring-cima-teal-500">
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-cima-teal-500 focus:ring-1 focus:ring-cima-teal-500">
+                </div>
+                <div class="mb-6">
+                    <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Teléfono (WhatsApp)</label>
+                    <input type="tel" id="phone" name="phone" required
+                           class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-cima-teal-500 focus:ring-1 focus:ring-cima-teal-500" placeholder="+57 3xx xxx xx xx">
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Tipo de Vehículo / Mensaje</label>
+                    <textarea id="message" name="message" rows="4" required
+                              class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-cima-teal-500 focus:ring-1 focus:ring-cima-teal-500"></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit"
+                            class="bg-cima-teal-500 text-white font-bold px-10 py-3 rounded-full hover:bg-cima-teal-600 transition duration-300 shadow-lg text-lg">
+                        Solicitar Cotización
+                    </button>
+                </div>
+                <!-- Mensaje de éxito del formulario -->
+                <p id="form-success-message" class="text-center text-green-400 mt-6 hidden">¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== Pie de Página ========== -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            
+            <!-- Columna 1: Logo y Eslogan -->
+            <div class="md:col-span-1">
+                <a href="#inicio" class="text-3xl font-extrabold flex items-center justify-center md:justify-start mb-2">
+                    <span class="text-white">CIMA</span>
+                    <span class="text-cima-teal-500 ml-1">GPS</span>
+                </a>
+                <p class="text-sm italic">"Te acompañamos en el camino"</p>
+            </div>
+            
+            <!-- Columna 2: Contacto Rápido -->
+            <div class="md:col-span-1">
+                <h4 class="text-lg font-bold text-white mb-3">Contacto Directo</h4>
+                <ul class="space-y-2">
+                    <li class="flex items-center justify-center md:justify-start">
+                        <svg class="w-5 h-5 mr-2 text-cima-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.948V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        (+57) 314 771 94 91
+                    </li>
+                    <li class="flex items-center justify-center md:justify-start">
+                        <svg class="w-5 h-5 mr-2 text-cima-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.857 5.238L21 8M3 5h18a2 2 0 012 2v10a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+                        info@cimags.com
+                    </li>
+                    <li class="flex items-center justify-center md:justify-start">
+                        <svg class="w-5 h-5 mr-2 text-cima-teal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        Soacha, Cundinamarca
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Columna 3: Redes Sociales y Derechos -->
+            <div class="md:col-span-1 text-center md:text-right">
+                <h4 class="text-lg font-bold text-white mb-3">Síguenos</h4>
+                <div class="flex justify-center md:justify-end space-x-6 mb-4">
+                    <!-- Enlace de Facebook -->
+                    <a href="https://www.facebook.com/profile.php?id=100063737006724" target="_blank" class="hover:text-white transition duration-300 font-medium">Facebook</a>
+                </div>
+                <p class="text-sm mt-8">
+                    &copy; 2025 CIMA GPS SAS. Todos los derechos reservados.
+                </p>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- ========== JavaScript ========== -->
+    <script>
+        // --- Script para el menú móvil ---
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Opcional: Cerrar menú al hacer clic en un enlace
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // --- Script simple para simular el envío del formulario (Sin persistencia real) ---
+        const contactForm = document.getElementById('contact-form');
+        const successMessage = document.getElementById('form-success-message');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Previene el envío real
+            
+            // Simulación de envío
+            successMessage.classList.remove('hidden');
+            contactForm.reset();
+            
+            // Ocultar el mensaje después de 5 segundos
+            setTimeout(() => {
+                successMessage.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+
+</body>
+</html>
